@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>لوحة التحكم | عطور الخواص</title>
+  <link rel="icon" href="images/logo.png">
+  <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --ink:#111; --text:#555; --muted:#888; --gold:#e0a83a; --gold-2:#f2c867; --soft:#f7f5f1; --line:#e6e6e6; --red:#c0392b; --green:#1e8e3e;
+            --grad: linear-gradient(90deg, var(--gold), var(--gold-2), var(--gold)); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Almarai", system-ui, sans-serif; background: var(--soft); color: var(--text); line-height: 1.6; padding-bottom: 6rem; }
+    button, input, select { font: inherit; }
+    h1, h2, h3 { color: var(--ink); }
+    .wrap { width: min(900px, 100% - 1.5rem); margin: 0 auto; }
+    header { background: #fff; border-bottom: 1px solid var(--line); padding: .8rem 0; margin-bottom: 1.2rem; }
+    header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .brand { display: flex; align-items: center; gap: .6rem; font-weight: 800; color: var(--ink); }
+    .brand img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+    .link { color: var(--ink); font-size: .9rem; text-decoration: underline; background: none; border: 0; cursor: pointer; }
+    .card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 1.2rem; margin-bottom: 1.2rem; }
+    .card h2 { font-size: 1.15rem; margin-bottom: .8rem; }
+    label { display: block; font-weight: 700; color: var(--ink); font-size: .9rem; margin: .7rem 0 .3rem; }
+    .hint { font-size: .8rem; color: var(--muted); margin-top: .2rem; }
+    input[type=text], input[type=number], input[type=password], select { width: 100%; padding: .65rem .8rem; border: 1px solid var(--line); border-radius: 6px; background: #fff; outline: none; }
+    input:focus, select:focus { border-color: var(--gold); }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; padding: .7rem 1.4rem; border: 0; border-radius: 6px; font-weight: 800; cursor: pointer; }
+    .btn:disabled { opacity: .5; cursor: not-allowed; }
+    .btn-gold { background: var(--grad); color: var(--ink); }
+    .btn-dark { background: var(--ink); color: #fff; }
+    .btn-light { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+    .btn-danger { background: #fff; color: var(--red); border: 1px solid #f0c9c4; }
+    .actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+    .msg { padding: .8rem 1rem; border-radius: 6px; margin-bottom: 1rem; font-weight: 700; }
+    .msg.ok { background: #e7f5ea; color: var(--green); }
+    .msg.err { background: #fbeae8; color: var(--red); }
+    .msg.info { background: #fff6e0; color: #8a6111; }
+    .toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .8rem; margin-bottom: 1rem; }
+    .toolbar select { width: auto; }
+    .list { display: flex; flex-direction: column; gap: .7rem; }
+    .item { display: flex; align-items: center; gap: .9rem; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: .6rem; }
+    .item.changed { border-color: var(--gold); }
+    .item img { width: 70px; height: 70px; object-fit: cover; border-radius: 6px; background: var(--soft); flex-shrink: 0; }
+    .item-info { flex: 1; min-width: 0; }
+    .item-name { font-weight: 800; color: var(--ink); }
+    .item-meta { font-size: .85rem; color: var(--muted); }
+    .item-btns { display: flex; gap: .4rem; }
+    .item-btns .btn { padding: .45rem .8rem; font-size: .85rem; }
+    .badge { display: inline-block; font-size: .72rem; background: var(--soft); border: 1px solid var(--line); border-radius: 3px; padding: 0 .5rem; margin-inline-start: .3rem; }
+    .preview { width: 160px; height: 160px; object-fit: cover; border-radius: 8px; background: var(--soft); margin-top: .6rem; border: 1px solid var(--line); }
+    .publish-bar { position: fixed; bottom: 0; right: 0; left: 0; background: var(--ink); color: #fff; padding: .8rem 0; display: none; }
+    .publish-bar.show { display: block; }
+    .publish-bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    dialog { border: 0; border-radius: 12px; padding: 1.3rem; width: min(520px, 100% - 1.5rem); margin: auto; }
+    dialog::backdrop { background: rgba(0,0,0,.5); }
+    .steps { padding-inline-start: 1.2rem; font-size: .9rem; }
+    .steps li { margin-bottom: .3rem; }
+    .empty { text-align: center; color: var(--muted); padding: 2rem 0; }
+    @media (max-width: 600px) {
+      .row { grid-template-columns: 1fr; }
+      .item { flex-wrap: wrap; }
+      .item-btns { width: 100%; }
+      .item-btns .btn { flex: 1; }
+      .publish-bar .wrap { flex-direction: column; text-align: center; gap: .5rem; }
+      .publish-bar .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="brand"><img src="images/logo.png" alt=""> لوحة تحكم عطور الخواص</div>
+      <a class="link" href="index.html" target="_blank">افتح الموقع</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="message"></div>
+
+    <!-- Settings -->
+    <section class="card" id="settings">
+      <h2>إعدادات الربط بـ GitHub</h2>
+      <p class="hint">بتتعمل مرة واحدة بس على كل جهاز، والبيانات بتتحفظ على الجهاز ده بس.</p>
+      <div class="row">
+        <div>
+          <label for="owner">اسم المستخدم على GitHub</label>
+          <input type="text" id="owner" dir="ltr" placeholder="username" autocomplete="off">
+        </div>
+        <div>
+          <label for="repo">اسم الـ repository</label>
+          <input type="text" id="repo" dir="ltr" value="elkhawas-perfumes" autocomplete="off">
+        </div>
+      </div>
+      <label for="token">التوكن (Token)</label>
+      <input type="password" id="token" dir="ltr" placeholder="github_pat_..." autocomplete="off">
+      <p class="hint">التوكن ده زي الباسورد: متبعتهوش لحد. <button class="link" type="button" id="how-token">إزاي أجيب التوكن؟</button></p>
+      <div class="actions">
+        <button class="btn btn-dark" id="connect">اتصال وتحميل المنتجات</button>
+        <button class="btn btn-light" id="forget" type="button">امسح البيانات من الجهاز ده</button>
+      </div>
+    </section>
+
+    <!-- Products -->
+    <section id="products-section" hidden>
+      <div class="toolbar">
+        <h2>المنتجات (<span id="count">0</span>)</h2>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+          <select id="filter" aria-label="فلتر القسم">
+            <option value="all">كل الأقسام</option>
+          </select>
+          <button class="btn btn-gold" id="add">+ إضافة منتج</button>
+          <button class="btn btn-light" id="show-settings" type="button">الإعدادات</button>
+        </div>
+      </div>
+      <div class="list" id="list"></div>
+    </section>
+  </main>
+
+  <!-- Publish bar -->
+  <div class="publish-bar" id="publish-bar">
+    <div class="wrap">
+      <span id="pending-text">عندك تعديلات لسه متنشرتش</span>
+      <div style="display:flex;gap:.5rem">
+        <button class="btn btn-light" id="discard">إلغاء التعديلات</button>
+        <button class="btn btn-gold" id="publish">احفظ وانشر على الموقع</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product form -->
+  <dialog id="form-dialog">
+    <form id="product-form" method="dialog">
+      <h2 id="form-title">إضافة منتج</h2>
+      <label for="f-name">اسم العطر</label>
+      <input type="text" id="f-name" required>
+      <label for="f-brand">الماركة</label>
+      <input type="text" id="f-brand" value="عطور الخواص" required>
+      <div class="row">
+        <div>
+          <label for="f-category">القسم</label>
+          <select id="f-category" required></select>
+        </div>
+        <div>
+          <label for="f-size">الحجم (مل)</label>
+          <input type="number" id="f-size" min="1" required>
+        </div>
+      </div>
+      <label for="f-price">السعر (جنيه)</label>
+      <input type="number" id="f-price" min="0" required>
+      <label for="f-image">صورة المنتج</label>
+      <input type="file" id="f-image" accept="image/*">
+      <p class="hint">الصورة هتتصغر لوحدها. يفضل تكون مربعة.</p>
+      <img id="f-preview" class="preview" alt="" hidden>
+      <div class="actions">
+        <button class="btn btn-gold" type="submit" value="save">حفظ</button>
+        <button class="btn btn-light" type="button" id="cancel-form">إلغاء</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Token help -->
+  <dialog id="token-dialog">
+    <h2>إزاي تجيب التوكن</h2>
+    <ol class="steps" style="margin-top:.8rem">
+      <li>ادخل على GitHub واعمل تسجيل دخول.</li>
+      <li>افتح اللينك ده: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener" dir="ltr">github.com/settings/personal-access-tokens/new</a></li>
+      <li><b>Token name</b>: اكتب أي اسم، مثلاً <span dir="ltr">admin-khawas</span></li>
+      <li><b>Expiration</b>: اختار المدة (مثلاً سنة). لما تخلص هتعمل واحد جديد.</li>
+      <li><b>Repository access</b>: اختار <b>Only select repositories</b> واختار <span dir="ltr">elkhawas-perfumes</span></li>
+      <li><b>Permissions</b>: افتح <b>Repository permissions</b>، وخلي <b>Contents</b> = <b>Read and write</b></li>
+      <li>اضغط <b>Generate token</b> وانسخ الكود اللي بيبدأ بـ <span dir="ltr">github_pat_</span> وحطه هنا.</li>
+    </ol>
+    <div class="actions"><button class="btn btn-dark" id="close-token">تمام</button></div>
+  </dialog>
+
+  <script>
+    const CATEGORIES = { men: "رجالي", women: "حريمي", oud: "عود", niche: "Niche" };
+    const BRANCH = "main";
+    const IMAGE_DIR = "images/products";
+    const MAX_IMAGE_SIZE = 900;
+
+    const $ = (id) => document.getElementById(id);
+    let config = JSON.parse(localStorage.getItem("khawas-admin") || "{}");
+    let products = [];        // working copy
+    let original = "[]";      // last published JSON
+    let fileSha = null;       // sha of products.json on GitHub
+    let pendingImages = {};   // path -> base64 (not yet uploaded)
+    const previewCache = {};  // path -> base64, so new images show before the site updates
+    let changedIds = new Set();
+    let editingId = null;
+    let formImage = null;     // { path, base64, dataUrl } for the open form
+
+    /* ---------- Helpers ---------- */
+    function showMessage(text, type = "info") {
+      $("message").innerHTML = "";
+      if (!text) return;
+      const div = document.createElement("div");
+      div.className = "msg " + type;
+      div.textContent = text;
+      $("message").appendChild(div);
+      div.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = "";
+      bytes.forEach((b) => (bin += String.fromCharCode(b)));
+      return btoa(bin);
+    }
+
+    function base64ToUtf8(b64) {
+      const bin = atob(b64.replace(/\s/g, ""));
+      const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+      return new TextDecoder().decode(bytes);
+    }
+
+    async function github(path, options = {}) {
+      const url = `https://api.github.com/repos/${encodeURIComponent(config.owner)}/${encodeURIComponent(config.repo)}/contents/${path}`;
+      const res = await fetch(url, {
+        ...options,
+        headers: {
+          Authorization: `Bearer ${config.token}`,
+          Accept: "application/vnd.github+json",
+          "Content-Type": "application/json",
+        },
+      });
+      if (!res.ok) {
+        const err = new Error("GitHub " + res.status);
+        err.status = res.status;
+        throw err;
+      }
+      return res.json();
+    }
+
+    function explainError(err) {
+      if (err.status === 401) return "التوكن غلط أو انتهت صلاحيته. اعمل توكن جديد.";
+      if (err.status === 403) return "التوكن مش معاه صلاحية كفاية. اتأكد إن Contents = Read and write.";
+      if (err.status === 404) return "مش لاقي الـ repository أو ملف products.json. اتأكد من اسم المستخدم واسم الـ repository.";
+      if (err.status === 409 || err.status === 422) return "في حد عدّل المنتجات من مكان تاني. اضغط \"اتصال وتحميل المنتجات\" تاني وبعدين عدّل.";
+      if (!navigator.onLine) return "مفيش نت. اتأكد من الاتصال وجرب تاني.";
+      return "حصلت مشكلة (" + (err.status || err.message) + "). جرب تاني.";
+    }
+
+    function resizeImage(file) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => {
+          const scale = Math.min(1, MAX_IMAGE_SIZE / Math.max(img.width, img.height));
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext("2d");
+          ctx.fillStyle = "#fff";
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          URL.revokeObjectURL(img.src);
+          resolve(canvas.toDataURL("image/jpeg", 0.85));
+        };
+        img.onerror = () => reject(new Error("الصورة دي مش مدعومة"));
+        img.src = URL.createObjectURL(file);
+      });
+    }
+
+    function imageSrc(path) {
+      return previewCache[path] ? "data:image/jpeg;base64," + previewCache[path] : path;
+    }
+
+    /* ---------- Render ---------- */
+    function render() {
+      const filter = $("filter").value;
+      const list = products.filter((p) => filter === "all" || p.category === filter);
+      $("count").textContent = products.length;
+      $("list").innerHTML = "";
+      if (!list.length) {
+        $("list").innerHTML = '<p class="empty">مفيش منتجات هنا. اضغط "+ إضافة منتج".</p>';
+      }
+      list.forEach((p) => {
+        const item = document.createElement("div");
+        item.className = "item" + (changedIds.has(p.id) ? " changed" : "");
+        const img = document.createElement("img");
+        img.src = imageSrc(p.image);
+        img.alt = "";
+        const info = document.createElement("div");
+        info.className = "item-info";
+        const name = document.createElement("div");
+        name.className = "item-name";
+        name.textContent = p.name;
+        const badge = document.createElement("span");
+        badge.className = "badge";
+        badge.textContent = CATEGORIES[p.category] || p.category;
+        name.appendChild(badge);
+        const meta = document.createElement("div");
+        meta.className = "item-meta";
+        meta.textContent = `${p.brand} · ${p.size} مل · ${p.price} جنيه`;
+        info.append(name, meta);
+        const btns = document.createElement("div");
+        btns.className = "item-btns";
+        const edit = document.createElement("button");
+        edit.className = "btn btn-light";
+        edit.textContent = "تعديل";
+        edit.onclick = () => openForm(p.id);
+        const del = document.createElement("button");
+        del.className = "btn btn-danger";
+        del.textContent = "حذف";
+        del.onclick = () => removeProduct(p.id);
+        btns.append(edit, del);
+        item.append(img, info, btns);
+        $("list").appendChild(item);
+      });
+      updatePublishBar();
+    }
+
+    function hasChanges() {
+      return JSON.stringify(products) !== original || Object.keys(pendingImages).length > 0;
+    }
+
+    function updatePublishBar() {
+      $("publish-bar").classList.toggle("show", hasChanges());
+    }
+
+    /* ---------- Connect / load ---------- */
+    function fillSettings() {
+      $("owner").value = config.owner || "";
+      $("repo").value = config.repo || "elkhawas-perfumes";
+      $("token").value = config.token || "";
+    }
+
+    async function load() {
+      showMessage("بيحمّل المنتجات...", "info");
+      try {
+        const file = await github(`products.json?ref=${BRANCH}`);
+        fileSha = file.sha;
+        products = JSON.parse(base64ToUtf8(file.content));
+        original = JSON.stringify(products);
+        pendingImages = {};
+        changedIds = new Set();
+        $("settings").hidden = true;
+        $("products-section").hidden = false;
+        render();
+        showMessage("");
+      } catch (err) {
+        $("settings").hidden = false;
+        showMessage(explainError(err), "err");
+      }
+    }
+
+    $("connect").onclick = () => {
+      config = { owner: $("owner").value.trim(), repo: $("repo").value.trim(), token: $("token").value.trim() };
+      if (!config.owner || !config.repo || !config.token) {
+        showMessage("املا الخانات التلاتة الأول.", "err");
+        return;
+      }
+      localStorage.setItem("khawas-admin", JSON.stringify(config));
+      load();
+    };
+
+    $("forget").onclick = () => {
+      if (!confirm("هتمسح اسم المستخدم والتوكن من الجهاز ده. متأكد؟")) return;
+      localStorage.removeItem("khawas-admin");
+      config = {};
+      fillSettings();
+      showMessage("اتمسحت البيانات من الجهاز ده.", "ok");
+    };
+
+    $("show-settings").onclick = () => {
+      $("settings").hidden = !$("settings").hidden;
+    };
+
+    /* ---------- Add / edit / delete ---------- */
+    Object.entries(CATEGORIES).forEach(([value, label]) => {
+      $("f-category").add(new Option(label, value));
+      $("filter").add(new Option(label, value));
+    });
+    $("filter").onchange = render;
+
+    function openForm(id) {
+      editingId = id;
+      formImage = null;
+      const p = products.find((x) => x.id === id);
+      $("form-title").textContent = p ? "تعديل منتج" : "إضافة منتج";
+      $("f-name").value = p ? p.name : "";
+      $("f-brand").value = p ? p.brand : "عطور الخواص";
+      $("f-category").value = p ? p.category : ($("filter").value !== "all" ? $("filter").value : "men");
+      $("f-size").value = p ? p.size : "";
+      $("f-price").value = p ? p.price : "";
+      $("f-image").value = "";
+      $("f-image").required = !p;
+      $("f-preview").hidden = !p;
+      if (p) $("f-preview").src = imageSrc(p.image);
+      $("form-dialog").showModal();
+    }
+
+    $("add").onclick = () => openForm(null);
+    $("cancel-form").onclick = () => $("form-dialog").close();
+
+    $("f-image").onchange = async () => {
+      const file = $("f-image").files[0];
+      if (!file) return;
+      try {
+        const dataUrl = await resizeImage(file);
+        const path = `${IMAGE_DIR}/${Date.now()}.jpg`;
+        formImage = { path, base64: dataUrl.split(",")[1], dataUrl };
+        $("f-preview").src = dataUrl;
+        $("f-preview").hidden = false;
+      } catch (err) {
+        alert(err.message);
+        $("f-image").value = "";
+      }
+    };
+
+    $("product-form").onsubmit = (e) => {
+      e.preventDefault();
+      const data = {
+        name: $("f-name").value.trim(),
+        brand: $("f-brand").value.trim(),
+        size: Number($("f-size").value),
+        price: Number($("f-price").value),
+        category: $("f-category").value,
+      };
+      if (formImage) {
+        pendingImages[formImage.path] = formImage.base64;
+        previewCache[formImage.path] = formImage.base64;
+        data.image = formImage.path;
+      }
+      if (editingId !== null) {
+        const p = products.find((x) => x.id === editingId);
+        if (formImage && pendingImages[p.image]) delete pendingImages[p.image];
+        Object.assign(p, data);
+        changedIds.add(p.id);
+      } else {
+        const id = products.reduce((m, x) => Math.max(m, x.id || 0), 0) + 1;
+        products.push({ id, ...data });
+        changedIds.add(id);
+      }
+      $("form-dialog").close();
+      render();
+    };
+
+    function removeProduct(id) {
+      const p = products.find((x) => x.id === id);
+      if (!confirm(`هتحذف "${p.name}" من الموقع. متأكد؟`)) return;
+      if (pendingImages[p.image]) delete pendingImages[p.image];
+      products = products.filter((x) => x.id !== id);
+      render();
+    }
+
+    $("discard").onclick = () => {
+      if (!confirm("هتلغي كل التعديلات اللي لسه متنشرتش. متأكد؟")) return;
+      products = JSON.parse(original);
+      pendingImages = {};
+      changedIds = new Set();
+      render();
+    };
+
+    /* ---------- Publish ---------- */
+    $("publish").onclick = async () => {
+      const btn = $("publish");
+      btn.disabled = true;
+      $("discard").disabled = true;
+      try {
+        // Only upload images still used by a product
+        const used = new Set(products.map((p) => p.image));
+        const paths = Object.keys(pendingImages).filter((p) => used.has(p));
+        for (let i = 0; i < paths.length; i++) {
+          $("pending-text").textContent = `بيرفع الصور (${i + 1} من ${paths.length})...`;
+          await github(paths[i], {
+            method: "PUT",
+            body: JSON.stringify({ message: "صورة منتج جديدة", content: pendingImages[paths[i]], branch: BRANCH }),
+          });
+          delete pendingImages[paths[i]];
+        }
+        pendingImages = {};
+        $("pending-text").textContent = "بيحفظ المنتجات...";
+        const json = JSON.stringify(products, null, 2) + "\n";
+        const result = await github("products.json", {
+          method: "PUT",
+          body: JSON.stringify({ message: "تحديث المنتجات", content: utf8ToBase64(json), sha: fileSha, branch: BRANCH }),
+        });
+        fileSha = result.content.sha;
+        original = JSON.stringify(products);
+        changedIds = new Set();
+        render();
+        showMessage("اتنشر! الموقع هيتحدث خلال دقيقة أو اتنين.", "ok");
+      } catch (err) {
+        showMessage(explainError(err), "err");
+      } finally {
+        btn.disabled = false;
+        $("discard").disabled = false;
+        $("pending-text").textContent = "عندك تعديلات لسه متنشرتش";
+        updatePublishBar();
+      }
+    };
+
+    window.addEventListener("beforeunload", (e) => {
+      if (hasChanges()) { e.preventDefault(); e.returnValue = ""; }
+    });
+
+    /* ---------- Token help ---------- */
+    $("how-token").onclick = () => $("token-dialog").showModal();
+    $("close-token").onclick = () => $("token-dialog").close();
+
+    /* ---------- Start ---------- */
+    fillSettings();
+    if (config.owner && config.repo && config.token) load();
+  </script>
+</body>
+</html>
