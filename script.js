@@ -41,7 +41,7 @@ function render() {
   grid.innerHTML = list
     .map(
       (p) => `
-      <article class="card">
+      <article class="card" data-id="${escapeHtml(p.id)}">
         <div class="card-media">
           <img class="card-img" src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" loading="lazy">
           <span class="card-tag">${CATEGORY_LABELS[p.category] || ""}</span>
@@ -66,6 +66,36 @@ function setCategory(cat) {
   filterButtons.forEach((b) => b.classList.toggle("active", b.dataset.category === cat));
   render();
 }
+
+/* ---------- Product popup ---------- */
+const popup = document.getElementById("product-popup");
+
+function openPopup(p) {
+  document.getElementById("popup-img").src = p.image;
+  document.getElementById("popup-img").alt = p.name;
+  document.getElementById("popup-tag").textContent = CATEGORY_LABELS[p.category] || "";
+  document.getElementById("popup-name").textContent = p.name;
+  document.getElementById("popup-meta").textContent = `${p.brand} · ${Number(p.size).toLocaleString("ar-EG")} مل`;
+  document.getElementById("popup-price").textContent = formatPrice(p.price);
+  const wa = document.getElementById("popup-wa");
+  wa.href = whatsappLink(p);
+  wa.innerHTML = WHATSAPP_ICON + " اطلب على واتساب";
+  popup.showModal();
+}
+
+grid.addEventListener("click", (e) => {
+  const media = e.target.closest(".card-media");
+  if (!media) return;
+  const id = media.closest(".card").dataset.id;
+  const product = products.find((p) => String(p.id) === id);
+  if (product) openPopup(product);
+});
+
+popup.querySelector(".popup-close").addEventListener("click", () => popup.close());
+// Close when clicking the dark area outside the box
+popup.addEventListener("click", (e) => {
+  if (e.target === popup) popup.close();
+});
 
 filterButtons.forEach((btn) => btn.addEventListener("click", () => setCategory(btn.dataset.category)));
 searchInput.addEventListener("input", render);

@@ -113,6 +113,21 @@ h1, h2, h3, h4 { color: var(--ink); }
 .btn-whatsapp:hover { filter: brightness(1.08); }
 .btn-whatsapp svg { width: 18px; height: 18px; fill: currentColor; }
 .empty { text-align: center; color: var(--muted); padding: 3rem 0; }
+.card-media { cursor: zoom-in; }
+
+/* Product popup */
+.popup { border: 0; padding: 0; margin: auto; width: min(860px, 100% - 2rem); max-height: calc(100% - 2rem); border-radius: var(--radius); overflow: auto; background: #fff; }
+.popup::backdrop { background: rgba(0, 0, 0, .7); }
+.popup[open] { animation: popup-in .25s ease-out; }
+@keyframes popup-in { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
+.popup-close { position: absolute; top: .6rem; left: .6rem; width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .9); font-size: 1.8rem; line-height: 1; color: var(--ink); z-index: 1; box-shadow: 0 2px 8px rgba(0, 0, 0, .15); }
+.popup-body { display: grid; grid-template-columns: 1.2fr 1fr; }
+.popup-img { width: 100%; height: 100%; aspect-ratio: 1; object-fit: cover; background: var(--soft); }
+.popup-info { padding: 2rem 1.6rem; display: flex; flex-direction: column; justify-content: center; gap: .3rem; }
+.popup-tag { position: static; align-self: flex-start; margin-bottom: .4rem; }
+.popup-info h3 { font-size: 1.6rem; font-weight: 800; }
+.popup-info .card-price { font-size: 1.4rem; margin: .5rem 0 1.2rem; }
+.popup-info .btn-whatsapp { margin-top: 0; padding: .85rem; font-size: 1rem; }
 
 /* Features */
 .features { padding: 3.5rem 0; border-top: 1px solid var(--line); }
@@ -172,6 +187,10 @@ h1, h2, h3, h4 { color: var(--ink); }
   .card-name { font-size: .95rem; }
   .btn-whatsapp { font-size: .8rem; padding: .55rem .3rem; white-space: nowrap; }
   .features-grid { grid-template-columns: 1fr; gap: 1.8rem; }
+  .popup-body { grid-template-columns: 1fr; }
+  .popup-info { padding: 1.2rem 1.2rem 1.5rem; }
+  .popup-info h3 { font-size: 1.3rem; }
+  .popup-info .btn-whatsapp { white-space: normal; font-size: .95rem; }
   .footer-grid { grid-template-columns: 1fr; text-align: center; }
   .footer-logo { margin-inline: auto; }
   .site-footer { padding-bottom: 5.5rem; }
