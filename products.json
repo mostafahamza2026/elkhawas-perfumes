@@ -1,10 +1,74 @@
 [
-  { "id": 1, "name": "فارس", "brand": "عطور الخواص", "size": 100, "price": 820, "category": "men", "image": "images/bottle-men.svg" },
-  { "id": 2, "name": "ليالي الشرق", "brand": "عطور الخواص", "size": 100, "price": 750, "category": "men", "image": "images/bottle-men.svg" },
-  { "id": 3, "name": "ورد طائفي", "brand": "عطور الخواص", "size": 75, "price": 680, "category": "women", "image": "images/bottle-women.svg" },
-  { "id": 4, "name": "زهرة الياسمين", "brand": "عطور الخواص", "size": 50, "price": 420, "category": "women", "image": "images/bottle-women.svg" },
-  { "id": 5, "name": "عود ملكي", "brand": "عطور الخواص", "size": 100, "price": 950, "category": "oud", "image": "images/bottle-oud.svg" },
-  { "id": 6, "name": "دهن عود كمبودي", "brand": "عطور الخواص", "size": 12, "price": 1200, "category": "oud", "image": "images/bottle-oud.svg" },
-  { "id": 7, "name": "عنبر أسود", "brand": "عطور الخواص", "size": 100, "price": 1500, "category": "niche", "image": "images/bottle-niche.svg" },
-  { "id": 8, "name": "زعفران وجلد", "brand": "عطور الخواص", "size": 100, "price": 1650, "category": "niche", "image": "images/bottle-niche.svg" }
+  {
+    "id": 1,
+    "name": "مطلوب عروسة تكون جامدة و شديدة",
+    "brand": "عطور الخواص",
+    "size": 100,
+    "price": 820,
+    "category": "men",
+    "image": "images/products/1796333914446.jpg"
+  },
+  {
+    "id": 2,
+    "name": "ليالي الشرق",
+    "brand": "عطور الخواص",
+    "size": 100,
+    "price": 750,
+    "category": "men",
+    "image": "images/bottle-men.svg"
+  },
+  {
+    "id": 3,
+    "name": "ورد طائفي",
+    "brand": "عطور الخواص",
+    "size": 75,
+    "price": 680,
+    "category": "women",
+    "image": "images/bottle-women.svg"
+  },
+  {
+    "id": 4,
+    "name": "زهرة الياسمين",
+    "brand": "عطور الخواص",
+    "size": 50,
+    "price": 420,
+    "category": "women",
+    "image": "images/bottle-women.svg"
+  },
+  {
+    "id": 5,
+    "name": "عود ملكي",
+    "brand": "عطور الخواص",
+    "size": 100,
+    "price": 950,
+    "category": "oud",
+    "image": "images/bottle-oud.svg"
+  },
+  {
+    "id": 6,
+    "name": "دهن عود كمبودي",
+    "brand": "عطور الخواص",
+    "size": 12,
+    "price": 1200,
+    "category": "oud",
+    "image": "images/bottle-oud.svg"
+  },
+  {
+    "id": 7,
+    "name": "عنبر أسود",
+    "brand": "عطور الخواص",
+    "size": 100,
+    "price": 1500,
+    "category": "niche",
+    "image": "images/bottle-niche.svg"
+  },
+  {
+    "id": 8,
+    "name": "زعفران وجلد",
+    "brand": "عطور الخواص",
+    "size": 100,
+    "price": 1650,
+    "category": "niche",
+    "image": "images/bottle-niche.svg"
+  }
 ]
